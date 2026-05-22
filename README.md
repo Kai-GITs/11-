@@ -2,7 +2,7 @@
 
 ## Ringkasan
 
-Repositori ini berisi hasil pengerjaan tutorial Kubernetes untuk Module 11 Advanced Programming. Seluruh bagian wajib dikerjakan di Minikube dengan Docker driver pada Windows. Bonus managed Kubernetes cluster tidak dikerjakan. Resource utama yang diuji adalah `hello-node` dan `spring-petclinic-rest`. Manifest final disiapkan agar bisa langsung di-apply ulang di cluster kosong.
+Repositori ini berisi hasil tutorial Kubernetes untuk Module 11 Advanced Programming. Seluruh bagian wajib dikerjakan di Minikube dengan Docker driver pada Windows. Resource utama yang diuji adalah `hello-node` dan `spring-petclinic-rest`.
 
 ## Setup Environment
 
@@ -311,7 +311,3 @@ Manifest file membuat konfigurasi deployment bisa disimpan sebagai source of tru
 ### 4. Catatan saat update gagal dan rollback
 
 Ketika image saya ganti ke tag `4.0`, deployment langsung tidak lagi berada pada kondisi sehat penuh. Nilai `AVAILABLE` turun menjadi `3/4`, yang menandakan update gagal mempertahankan jumlah instance siap yang diharapkan. Saya tidak membiarkan cluster terlalu lama berada pada kondisi tersebut karena tujuan utamanya adalah membuktikan bahwa image tidak valid akan merusak rollout. Setelah `kubectl rollout undo` dijalankan, deployment kembali memakai image `3.2.1` dan seluruh 4 replica kembali available. Dari sini terlihat bahwa revision history pada Deployment sangat berguna untuk pemulihan cepat. Mekanisme rollback ini membuat eksperimen update menjadi lebih aman karena kesalahan konfigurasi image tidak harus diselesaikan secara manual satu per satu pada setiap pod.
-
-## Kesimpulan
-
-Tutorial ini menunjukkan alur kerja Kubernetes dari level dasar sampai deployment strategy yang lebih realistis. Saya memakai Minikube untuk membuat cluster lokal, lalu memverifikasi deployment, service, scaling, metrics, rolling update, rollback, dan recreate strategy. Hasil akhir repository ini adalah dokumentasi refleksi dan manifest yang bisa langsung dipakai ulang. Fokus utama saya adalah memastikan file akhir tetap ringkas, bersih, dan cukup reproducible untuk diuji di mesin lain.
