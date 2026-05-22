@@ -1,0 +1,9 @@
+Module 11 - Deployment on Kubernetes - v1.0-2024.docx (1).pdf
+*.log
+tmp/
+dist/
+dashboard-url.txt
+hello-node-portforward.out
+hello-node-portforward.err
+petclinic-portforward.out
+petclinic-portforward.err
