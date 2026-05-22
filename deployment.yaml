@@ -24,3 +24,13 @@ spec:
           image: docker.io/springcommunity/spring-petclinic-rest:3.2.1
           ports:
             - containerPort: 9966
+          startupProbe:
+            tcpSocket:
+              port: 9966
+            failureThreshold: 30
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 9966
+            initialDelaySeconds: 5
+            periodSeconds: 10
